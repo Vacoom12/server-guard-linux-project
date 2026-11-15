@@ -1,6 +1,6 @@
 # ServerGuard
 
-ServerGuard เป็น bash script สำหรับตรวจสุขภาพเซิร์ฟเวอร์แบบอัตโนมัติ  
+ServerGuard โปรแกรม scripts ตรวจสุขภาพเซิร์ฟเวอร์แบบอัตโนมัติ  
 
 ## สมาชิก
 
@@ -36,7 +36,7 @@ sudo serverguard.sh -v
 # dry-run (ไม่เขียนไฟล์จริง)
 sudo serverguard.sh -n
 
-# ระบุไฟล์ config เอง
+# ระบุรายละเอียดไฟล์ config 
 sudo serverguard.sh -c /path/to/custom.conf
 
 # สร้าง daily report ทันที

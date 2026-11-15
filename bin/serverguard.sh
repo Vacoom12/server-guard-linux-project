@@ -42,10 +42,10 @@ log() {
     local formatted
     formatted="$(printf '%s [%s] %s' "$timestamp" "$level" "$message")"
 
-    # Always output to stderr for systemd journal / interactive console
+    # output to stderr
     printf '%s\n' "$formatted" >&2
 
-    # Write to log file unless in dry-run mode or if destination is not writable
+    # Write to log file uf not dry-run
     if (( DRY_RUN == 0 )); then
         if [[ -w "$LOG_FILE" ]] || { [[ ! -e "$LOG_FILE" ]] && touch "$LOG_FILE" 2>/dev/null; }; then
             printf '%s\n' "$formatted" >> "$LOG_FILE"
@@ -78,7 +78,7 @@ load_config() {
     fi
 
     # shellcheck disable=SC1090
-    source "$cfg_path"
+    source "$cfg_path"  
 
     CPU_THRESHOLD="${CPU_THRESHOLD:-80}"
     CPU_CRITICAL_THRESHOLD="${CPU_CRITICAL_THRESHOLD:-95}"
@@ -296,7 +296,6 @@ main() {
         exit 1
     fi
 
-    # โหมดสร้างรายงานอย่างเดียว (เรียกจาก serverguard-report.timer)
     if (( REPORT_MODE )); then
         log "INFO" "เริ่มสร้าง Daily Summary Report"
         debug "โหลด config จาก $CONFIG_FILE"
